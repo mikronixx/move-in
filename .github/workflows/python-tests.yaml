@@ -36,7 +36,7 @@ jobs:
 
       - name: Install mypy, pytest, moto
         working-directory: ${{ github.workspace }}
-        run: pip install --require-hashes -r requirements.txt
+        run: 'pip install --require-hashes --only-binary :all: -r requirements.txt'
 
       - name: Install requirements
         run: 'pip install --require-hashes --only-binary :all: -r requirements.txt'
