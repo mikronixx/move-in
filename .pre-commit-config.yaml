@@ -1,125 +1,127 @@
 minimum_pre_commit_version: "4.4.0"
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
+-   repo: https://github.com/astral-sh/ruff-pre-commit
     rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
     hooks:
-      - id: ruff-check
-      - id: ruff-format
-  - repo: https://github.com/PyCQA/bandit
+    -   id: ruff-check
+    -   id: ruff-format
+-   repo: https://github.com/PyCQA/bandit
     rev: 92ae8b82fb422a639f0ed8d99e96cea769594e08  # frozen: 1.9.4
     hooks:
-      - id: bandit
+    -   id: bandit
         args: ["-c", "useful_python/pyproject.toml"]
         files: ^useful_python/
 
-  - repo: https://github.com/pre-commit/pre-commit-hooks
+-   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
-      - id: trailing-whitespace
-      - id: end-of-file-fixer
-      - id: check-yaml
-      - id: check-toml
-      - id: check-merge-conflict
-      - id: check-added-large-files
-      - id: detect-private-key
-      - id: check-executables-have-shebangs
-      - id: check-shebang-scripts-are-executable
-      - id: file-contents-sorter
+    -   id: trailing-whitespace
+    -   id: end-of-file-fixer
+    -   id: check-yaml
+    -   id: check-toml
+    -   id: check-merge-conflict
+    -   id: check-added-large-files
+    -   id: detect-private-key
+    -   id: check-executables-have-shebangs
+    -   id: check-shebang-scripts-are-executable
+    -   id: file-contents-sorter
         args: [--unique]
         files: ^(\.gitignore|dotfiles/gitignore_for_work)$
 
-  - repo: https://github.com/codespell-project/codespell
+-   repo: https://github.com/codespell-project/codespell
     rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
     hooks:
-      - id: codespell
+    -   id: codespell
         files: '\.md$'
         args: ["--ignore-words=.codespellignore"]
 
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+-   repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.0
     hooks:
-      - id: gitleaks
+    -   id: gitleaks
 
-  - repo: https://github.com/shellcheck-py/shellcheck-py
+-   repo: https://github.com/shellcheck-py/shellcheck-py
     rev: a6564f5d57444e123433a5c9af733e3975c77229  # frozen: v0.11.0.1-1
     hooks:
-      - id: shellcheck
+    -   id: shellcheck
 
-  - repo: https://github.com/lycheeverse/lychee
-    rev: 2bba271688c1abb1503097a064e6c3bc1d1b6a9b  # frozen: lychee-v0.24.2
+-   repo: https://github.com/lycheeverse/lychee
+    rev: f10ac2774dac100dfdbf014647487520a8ffe08d  # frozen: nightly
     hooks:
-      - id: lychee
-        args: ["--config", "lychee.toml",  "--no-progress"]
+    -   id: lychee
+        args: ["--config", "lychee.toml", "--no-progress"]
         files: \.md$
 
-  - repo: https://github.com/mrtazz/checkmake
-    rev: 59931d556f8f5cf4fbacf2c8390a8122ef7a881d  # frozen: v0.3.2
+-   repo: https://github.com/mrtazz/checkmake
+    rev: 59931d556f8f5cf4fbacf2c8390a8122ef7a881d  # frozen: v0.3.0
     hooks:
-      - id: checkmake
+    -   id: checkmake
 
-  - repo: https://github.com/pypa/pip-audit
+-   repo: https://github.com/pypa/pip-audit
     rev: 8894eb8cee033531a1fbd9f2fb160892531c14e3  # frozen: v2.10.1
     hooks:
-      - id: pip-audit
+    -   id: pip-audit
         name: pip-audit (tools + all)
         args: ["-r", "requirements-tools.txt", "-r", "requirements-all.txt"]
         files: ^requirements-(tools|all)\.txt$
-      - id: pip-audit
+    -   id: pip-audit
         alias: pip-audit-http-requests
         name: pip-audit (http_requests lock)
         args:
-          - "-r"
-          - "useful_python/http_requests/requirements.txt"
-          - "--require-hashes"
-          - "--disable-pip"
+        -   "-r"
+        -   "useful_python/http_requests/requirements.txt"
+        -   "--require-hashes"
+        -   "--disable-pip"
         files: ^useful_python/http_requests/requirements\.txt$
-      - id: pip-audit
+    -   id: pip-audit
         alias: pip-audit-pre-commit
         name: pip-audit (pre-commit lock)
         args:
-          - "-r"
-          - "requirements-pre-commit.txt"
-          - "--require-hashes"
-          - "--disable-pip"
+        -   "-r"
+        -   "requirements-pre-commit.txt"
+        -   "--require-hashes"
+        -   "--disable-pip"
         files: ^requirements-pre-commit\.txt$
-      - id: pip-audit
+    -   id: pip-audit
         alias: pip-audit-aws
         name: pip-audit (aws lock)
         args:
-          - "-r"
-          - "useful_python/aws/requirements.txt"
-          - "--require-hashes"
-          - "--disable-pip"
+        -   "-r"
+        -   "useful_python/aws/requirements.txt"
+        -   "--require-hashes"
+        -   "--disable-pip"
         files: ^useful_python/aws/requirements\.txt$
 
-  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+-   repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
-      - id: zizmor
+    -   id: zizmor
 
-  - repo: local
+-   repo: local
     hooks:
-      - id: pytest-http-requests
+    -   id: pytest-http-requests
         name: pytest (http_requests)
         entry: bash -c 'cd useful_python/http_requests && python -m pytest -q'
         language: unsupported
         files: ^useful_python/http_requests/
         pass_filenames: false
-      - id: mypy-http-requests
+    -   id: mypy-http-requests
         name: mypy (http_requests)
-        entry: bash -c 'cd useful_python/http_requests && python -m mypy --config-file=../pyproject.toml .'
+        entry: bash -c 'cd useful_python/http_requests && python -m mypy
+          --config-file=../pyproject.toml .'
         language: unsupported
         files: ^useful_python/(http_requests/|pyproject\.toml$)
         pass_filenames: false
-      - id: pytest-aws
+    -   id: pytest-aws
         name: pytest (aws)
         entry: bash -c 'cd useful_python/aws && python -m pytest -q'
         language: unsupported
         files: ^useful_python/aws/
         pass_filenames: false
-      - id: mypy-aws
+    -   id: mypy-aws
         name: mypy (aws)
-        entry: bash -c 'cd useful_python/aws && python -m mypy --config-file=../pyproject.toml .'
+        entry: bash -c 'cd useful_python/aws && python -m mypy
+          --config-file=../pyproject.toml .'
         language: unsupported
         files: ^useful_python/(aws/|pyproject\.toml$)
         pass_filenames: false
