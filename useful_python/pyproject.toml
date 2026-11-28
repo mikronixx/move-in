@@ -23,3 +23,7 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 module = ["requests_mock", "boto3", "boto3.*", "botocore.*", "moto", "moto.*"]
 ignore_missing_imports = true
+
+[tool.pip-tools]
+generate-hashes = true
+allow-unsafe = true
