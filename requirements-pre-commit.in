@@ -1,2 +1,3 @@
 # required for actions
 pre-commit==4.7.0
+pre-commit-update==0.10.0
