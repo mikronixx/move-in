@@ -1,11 +1,11 @@
-pre-commit==4.7.0
-pre-commit-update==0.10.0
 bandit==1.9.4
 codespell==2.4.3
-mypy==2.4.1
 moto==5.2.6
+mypy==2.4.1
 pip-tools==7.7.0
 pip_audit==2.10.1
+pre-commit-update==0.10.0
+pre-commit==4.7.0
 pytest==9.2.0
 ruff==0.17.6
 setuptools==84.2.1
