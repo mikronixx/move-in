@@ -1,13 +1,12 @@
-# install requirments for local work.  versions should match CI
+pre-commit==4.7.0
+pre-commit-update==0.10.0
 bandit==1.9.4
-boto3==1.44.10
 codespell==2.4.3
 mypy==2.4.1
 moto==5.2.6
 pip-tools==7.7.0
 pip_audit==2.10.1
 pytest==9.2.0
-requests_mock==1.12.1
 ruff==0.17.6
 setuptools==84.2.1
 wheel==0.48.0

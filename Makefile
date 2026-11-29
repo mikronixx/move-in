@@ -7,18 +7,10 @@ PIP_INSTALL_HASHONLY := $(PIP) install --require-hashes --only-binary :all:
 all:
 	@echo "Please specify either 'make test, make clean, make install-pre-commit, make install-tools' or 'make install-all'."
 
-install-pre-commit:
+install:
 	$(PIP_INSTALL) --upgrade pip
-	$(PIP_INSTALL_HASHONLY) -r requirements-pre-commit.txt
+	$(PIP_INSTALL_HASHONLY) -r requirements.txt
 	pre-commit install
-
-
-install-tools: install-pre-commit
-	$(PIP_INSTALL) -r requirements-tools.txt
-
-
-install-all: install-tools
-	$(PIP_INSTALL) -r requirements-all.txt
 
 test:
 	pre-commit run --all-files --show-diff-on-failure
