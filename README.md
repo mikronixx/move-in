@@ -20,14 +20,10 @@ git clone git@github.com:mikronixx/move-in.git <branch-name>
 cd <branch-name>
 git checkout -b <branch-name>
 
-make install-tools   # pre-commit + linters/scanners, installs the git hook
-# or
-make install-all     # tools + AWS/Ansible extras
+make install   # installs pre-commit hook, linters/scanners, mypy, moto, pytest
 
-make test            # run every check against the whole repo
+make test      # run every pre-commit check against the whole repo
 ```
-
-Other targets: `make install-pre-commit` (just the hook), `make clean`.
 
 ## What's inside
 

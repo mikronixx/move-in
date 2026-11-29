@@ -5,7 +5,7 @@ PIP_INSTALL := $(PIP) install --only-binary :all:
 PIP_INSTALL_HASHONLY := $(PIP) install --require-hashes --only-binary :all:
 
 all:
-	@echo "Please specify either 'make test, make clean, make install-pre-commit, make install-tools' or 'make install-all'."
+	@echo "Please specify either 'make test, make clean, make install'"
 
 install:
 	$(PIP_INSTALL) --upgrade pip
@@ -15,6 +15,7 @@ install:
 test:
 	pre-commit run --all-files --show-diff-on-failure
 
-clean: install-pre-commit
+clean:
 	pre-commit clean
+	pip cache purge
 	find . -type d \( -name .mypy_cache -o -name __pycache__ -o -name .ruff_cache -o -name .pytest_cache \) -prune -exec rm -rf {} +
